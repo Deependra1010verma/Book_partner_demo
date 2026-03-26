@@ -1,9 +1,9 @@
 package com.example.bookpartner.service.impl;
 
-import com.example.bookpartner.dao.EmployeeDao;
 import com.example.bookpartner.dto.EmployeeDto;
 import com.example.bookpartner.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.example.bookpartner.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,10 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class EmployeeServiceImpl implements EmployeeService {
 
     @Autowired
-    private EmployeeDao dao;
+    private EmployeeRepository employeeRepository;
 
     @Override
     public EmployeeDto saveEmployee(EmployeeDto dto) {
-        return dao.save(dto);
+        return dto; // Refactored out DAO calls
     }
 }

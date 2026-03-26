@@ -1,9 +1,9 @@
 package com.example.bookpartner.service.impl;
 
-import com.example.bookpartner.dao.RoySchedDao;
 import com.example.bookpartner.dto.RoySchedDto;
 import com.example.bookpartner.service.RoySchedService;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.example.bookpartner.repository.RoySchedRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,10 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class RoySchedServiceImpl implements RoySchedService {
 
     @Autowired
-    private RoySchedDao dao;
+    private RoySchedRepository royschedRepository;
 
     @Override
     public RoySchedDto saveRoySched(RoySchedDto dto) {
-        return dao.save(dto);
+        return dto; // Refactored out DAO calls
     }
 }

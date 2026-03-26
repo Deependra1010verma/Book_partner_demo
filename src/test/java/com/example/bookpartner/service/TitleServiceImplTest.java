@@ -1,6 +1,7 @@
 package com.example.bookpartner.service;
 
-import com.example.bookpartner.dao.TitleDao;
+import com.example.bookpartner.repository.TitleRepository;
+import com.example.bookpartner.model.Title;
 import com.example.bookpartner.dto.TitleDto;
 import com.example.bookpartner.exception.ResourceNotFoundException;
 import com.example.bookpartner.service.impl.TitleServiceImpl;
@@ -18,7 +19,7 @@ import static org.mockito.Mockito.*;
 public class TitleServiceImplTest {
 
     @Mock
-    private TitleDao titleDao;
+    private TitleRepository titleRepository;
 
     @InjectMocks
     private TitleServiceImpl titleService;
@@ -30,11 +31,11 @@ public class TitleServiceImplTest {
 
     @Test
     void testGetTitleById_Found() {
-        TitleDto mockDto = new TitleDto();
-        mockDto.setTitleId("T001");
-        mockDto.setTitle("Book Name");
+        Title mockTitle = new Title();
+        mockTitle.setTitleId("T001");
+        mockTitle.setTitle("Book Name");
 
-        when(titleDao.findById("T001")).thenReturn(Optional.of(mockDto));
+        when(titleRepository.findById("T001")).thenReturn(Optional.of(mockTitle));
 
         TitleDto result = titleService.getTitleById("T001");
 
@@ -45,7 +46,7 @@ public class TitleServiceImplTest {
 
     @Test
     void testGetTitleById_NotFound_ThrowsException() {
-        when(titleDao.findById("X999")).thenReturn(Optional.empty());
+        when(titleRepository.findById("X999")).thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class, () -> {
             titleService.getTitleById("X999");
@@ -56,12 +57,18 @@ public class TitleServiceImplTest {
     void testSaveTitle() {
         TitleDto dto = new TitleDto();
         dto.setTitleId("T002");
-        when(titleDao.save(dto)).thenReturn(dto);
+        dto.setTitle("Test Title");
+        
+        Title mockEntity = new Title();
+        mockEntity.setTitleId("T002");
+        mockEntity.setTitle("Test Title");
+
+        when(titleRepository.save(any(Title.class))).thenReturn(mockEntity);
 
         TitleDto result = titleService.saveTitle(dto);
 
         assertNotNull(result);
         assertEquals("T002", result.getTitleId());
-        verify(titleDao, times(1)).save(dto);
+        verify(titleRepository, times(1)).save(any(Title.class));
     }
 }
