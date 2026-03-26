@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Discount Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Discount Details</h1>
+<div>
+    <p><strong>Type:</strong> <span th:text="${discount.discountType}"></span></p>
+    <p><strong>Store ID:</strong> <span th:text="${discount.storeId}"></span></p>
+    <p><strong>Low Qty:</strong> <span th:text="${discount.lowQty}"></span></p>
+    <p><strong>High Qty:</strong> <span th:text="${discount.highQty}"></span></p>
+    <p><strong>Discount:</strong> <span th:text="${discount.discount}"></span></p>
+</div>
+<a th:href="@{/discounts}">Back to list</a>
+</body>
+</html>

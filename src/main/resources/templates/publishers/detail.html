@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Publisher Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Publisher Details</h1>
+<div>
+    <p><strong>ID:</strong> <span th:text="${publisher.pubId}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${publisher.name}"></span></p>
+    <p><strong>City:</strong> <span th:text="${publisher.city}"></span></p>
+    <p><strong>State:</strong> <span th:text="${publisher.state}"></span></p>
+    <p><strong>Country:</strong> <span th:text="${publisher.country}"></span></p>
+</div>
+<a th:href="@{/publishers}">Back to list</a>
+</body>
+</html>

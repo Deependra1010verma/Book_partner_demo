@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${store != null ? 'Edit Store' : 'Add New Store'}">Store Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${store != null ? 'Edit Store' : 'Add New Store'}">Store Form</h1>
+<form th:action="@{${store != null} ? '/stores/' + ${store.storeId} : '/stores'}" th:object="${store}" method="post">
+    <div>
+        <label for="storeId">ID:</label>
+        <input type="text" id="storeId" th:field="*{storeId}" th:readonly="${store != null}" required />
+    </div>
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" th:field="*{name}" required />
+    </div>
+    <div>
+        <label for="city">City:</label>
+        <input type="text" id="city" th:field="*{city}" />
+    </div>
+    <div>
+        <label for="state">State:</label>
+        <input type="text" id="state" th:field="*{state}" maxlength="2" />
+    </div>
+    <div>
+        <label for="zip">ZIP:</label>
+        <input type="text" id="zip" th:field="*{zip}" maxlength="5" />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a th:href="@{/stores}">Cancel</a>
+    </div>
+</form>
+</body>
+</html>

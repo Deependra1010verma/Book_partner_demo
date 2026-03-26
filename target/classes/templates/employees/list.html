@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Employees List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Employees</h1>
+<a th:href="@{/employees/new}">Add New Employee</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Job ID</th>
+        <th>Publisher ID</th>
+        <th>Hire Date</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.empId}"></td>
+        <td th:text="${emp.firstName}"></td>
+        <td th:text="${emp.lastName}"></td>
+        <td th:text="${emp.jobId}"></td>
+        <td th:text="${emp.pubId}"></td>
+        <td th:text="${emp.hireDate}"></td>
+        <td>
+            <a th:href="@{'/employees/' + ${emp.empId}}">View</a> |
+            <a th:href="@{'/employees/' + ${emp.empId} + '/edit'}">Edit</a> |
+            <a th:href="@{'/employees/' + ${emp.empId} + '/delete'}" onclick="return confirm('Delete this employee?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

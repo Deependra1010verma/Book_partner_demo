@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Store Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Store Details</h1>
+<div>
+    <p><strong>ID:</strong> <span th:text="${store.storeId}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${store.name}"></span></p>
+    <p><strong>City:</strong> <span th:text="${store.city}"></span></p>
+    <p><strong>State:</strong> <span th:text="${store.state}"></span></p>
+    <p><strong>ZIP:</strong> <span th:text="${store.zip}"></span></p>
+</div>
+<a th:href="@{/stores}">Back to list</a>
+</body>
+</html>

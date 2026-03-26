@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Title-Author Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Title-Author Details</h1>
+<div>
+    <p><strong>Title:</strong> <span th:text="${titleAuthor.title != null ? titleAuthor.title.title : titleAuthor.id.titleId}"></span></p>
+    <p><strong>Author:</strong> <span th:text="${titleAuthor.author != null ? titleAuthor.author.firstName + ' ' + titleAuthor.author.lastName : titleAuthor.id.auId}"></span></p>
+    <p><strong>Order:</strong> <span th:text="${titleAuthor.auOrd}"></span></p>
+    <p><strong>Royalty %:</strong> <span th:text="${titleAuthor.royaltyPer}"></span></p>
+</div>
+<a th:href="@{/titleauthors}">Back to list</a>
+</body>
+</html>

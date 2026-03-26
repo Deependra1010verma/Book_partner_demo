@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Author Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Author Details</h1>
+<div>
+    <p><strong>ID:</strong> <span th:text="${author.auId}"></span></p>
+    <p><strong>Last Name:</strong> <span th:text="${author.lastName}"></span></p>
+    <p><strong>First Name:</strong> <span th:text="${author.firstName}"></span></p>
+    <p><strong>Phone:</strong> <span th:text="${author.phone}"></span></p>
+    <p><strong>Address:</strong> <span th:text="${author.address}"></span></p>
+    <p><strong>City:</strong> <span th:text="${author.city}"></span></p>
+    <p><strong>State:</strong> <span th:text="${author.state}"></span></p>
+    <p><strong>ZIP:</strong> <span th:text="${author.zip}"></span></p>
+    <p><strong>Contract:</strong> <span th:text="${author.contract}"></span></p>
+</div>
+<a th:href="@{/authors}">Back to list</a>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${employee != null ? 'Edit Employee' : 'Add New Employee'}">Employee Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${employee != null ? 'Edit Employee' : 'Add New Employee'}">Employee Form</h1>
+<form th:action="@{${employee != null} ? '/employees/' + ${employee.empId} : '/employees'}" th:object="${employee}" method="post">
+    <div>
+        <label for="empId">Employee ID:</label>
+        <input type="text" id="empId" th:field="*{empId}" th:readonly="${employee != null}" required />
+    </div>
+    <div>
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" th:field="*{firstName}" required />
+    </div>
+    <div>
+        <label for="middleInitial">Middle Initial:</label>
+        <input type="text" id="middleInitial" th:field="*{middleInitial}" maxlength="1" />
+    </div>
+    <div>
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" th:field="*{lastName}" required />
+    </div>
+    <div>
+        <label for="jobId">Job:</label>
+        <select id="jobId" th:field="*{jobId}">
+            <option th:each="job : ${jobs}" th:value="${job.jobId}" th:text="${job.description}"></option>
+        </select>
+    </div>
+    <div>
+        <label for="jobLevel">Job Level:</label>
+        <input type="number" id="jobLevel" th:field="*{jobLevel}" />
+    </div>
+    <div>
+        <label for="pubId">Publisher:</label>
+        <select id="pubId" th:field="*{pubId}">
+            <option th:each="pub : ${publishers}" th:value="${pub.pubId}" th:text="${pub.name}"></option>
+        </select>
+    </div>
+    <div>
+        <label for="hireDate">Hire Date:</label>
+        <!-- For local datetime, usually input type="datetime-local" works with proper formatting, or simple text for simplicity -->
+        <input type="datetime-local" id="hireDate" th:field="*{hireDate}" required />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a th:href="@{/employees}">Cancel</a>
+    </div>
+</form>
+</body>
+</html>

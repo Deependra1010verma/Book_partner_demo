@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Titles List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Titles</h1>
+<a th:href="@{/titles/new}">Add New Title</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Publisher</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="title : ${titles}">
+        <td th:text="${title.titleId}"></td>
+        <td th:text="${title.title}"></td>
+        <td th:text="${title.type}"></td>
+        <td th:text="${title.price}"></td>
+        <td th:text="${title.publisher != null ? title.publisher.name : ''}"></td>
+        <td>
+            <a th:href="@{'/titles/' + ${title.titleId}}">View</a> |
+            <a th:href="@{'/titles/' + ${title.titleId} + '/edit'}">Edit</a> |
+            <a th:href="@{'/titles/' + ${title.titleId} + '/delete'}" onclick="return confirm('Delete this title?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${publisher != null ? 'Edit Publisher' : 'Add New Publisher'}">Publisher Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${publisher != null ? 'Edit Publisher' : 'Add New Publisher'}">Publisher Form</h1>
+<form th:action="@{${publisher != null} ? '/publishers/' + ${publisher.pubId} : '/publishers'}" th:object="${publisher}" method="post">
+    <div>
+        <label for="pubId">ID:</label>
+        <input type="text" id="pubId" th:field="*{pubId}" th:readonly="${publisher != null}" required />
+    </div>
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" th:field="*{name}" />
+    </div>
+    <div>
+        <label for="city">City:</label>
+        <input type="text" id="city" th:field="*{city}" />
+    </div>
+    <div>
+        <label for="state">State:</label>
+        <input type="text" id="state" th:field="*{state}" maxlength="2" />
+    </div>
+    <div>
+        <label for="country">Country:</label>
+        <input type="text" id="country" th:field="*{country}" />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a th:href="@{/publishers}">Cancel</a>
+    </div>
+</form>
+</body>
+</html>

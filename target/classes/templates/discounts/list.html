@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Discounts List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Discounts</h1>
+<a th:href="@{/discounts/new}">Add New Discount</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Type</th>
+        <th>Store ID</th>
+        <th>Low Qty</th>
+        <th>High Qty</th>
+        <th>Discount</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="discount : ${discounts}">
+        <td th:text="${discount.discountType}"></td>
+        <td th:text="${discount.storeId}"></td>
+        <td th:text="${discount.lowQty}"></td>
+        <td th:text="${discount.highQty}"></td>
+        <td th:text="${discount.discount}"></td>
+        <td>
+            <a th:href="@{'/discounts/' + ${discount.discountType}}">View</a> |
+            <a th:href="@{'/discounts/' + ${discount.discountType} + '/edit'}">Edit</a> |
+            <a th:href="@{'/discounts/' + ${discount.discountType} + '/delete'}" onclick="return confirm('Delete this discount?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

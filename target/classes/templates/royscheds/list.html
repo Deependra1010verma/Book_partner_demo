@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Royalty Schedules List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Royalty Schedules</h1>
+<a th:href="@{/royscheds/new}">Add New Royalty Schedule</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Low Range</th>
+        <th>High Range</th>
+        <th>Royalty</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="rs : ${royscheds}">
+        <td th:text="${rs.id}"></td>
+        <td th:text="${rs.title != null ? rs.title.title : ''}"></td>
+        <td th:text="${rs.loRange}"></td>
+        <td th:text="${rs.hiRange}"></td>
+        <td th:text="${rs.royalty}"></td>
+        <td>
+            <a th:href="@{'/royscheds/' + ${rs.id}}">View</a> |
+            <a th:href="@{'/royscheds/' + ${rs.id} + '/edit'}">Edit</a> |
+            <a th:href="@{'/royscheds/' + ${rs.id} + '/delete'}" onclick="return confirm('Delete this royalty schedule?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

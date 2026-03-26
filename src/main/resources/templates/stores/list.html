@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Stores List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Stores</h1>
+<a th:href="@{/stores/new}">Add New Store</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>State</th>
+        <th>Zip</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="store : ${stores}">
+        <td th:text="${store.storeId}"></td>
+        <td th:text="${store.name}"></td>
+        <td th:text="${store.city}"></td>
+        <td th:text="${store.state}"></td>
+        <td th:text="${store.zip}"></td>
+        <td>
+            <a th:href="@{'/stores/' + ${store.storeId}}">View</a> |
+            <a th:href="@{'/stores/' + ${store.storeId} + '/edit'}">Edit</a> |
+            <a th:href="@{'/stores/' + ${store.storeId} + '/delete'}" onclick="return confirm('Delete this store?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

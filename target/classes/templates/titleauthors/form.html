@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${titleAuthor.id != null && titleAuthor.id.auId != null ? 'Edit Title-Author' : 'Add New Title-Author'}">Title-Author Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${titleAuthor.id != null && titleAuthor.id.auId != null ? 'Edit Title-Author' : 'Add New Title-Author'}">Title-Author Form</h1>
+<form th:action="@{${titleAuthor.id != null && titleAuthor.id.auId != null} ? '/titleauthors/' + ${titleAuthor.id.titleId} + '/' + ${titleAuthor.id.auId} : '/titleauthors'}" th:object="${titleAuthor}" method="post">
+    <div>
+        <label for="titleId">Title:</label>
+        <select id="titleId" th:field="*{id.titleId}" th:disabled="${titleAuthor.id != null && titleAuthor.id.titleId != null}">
+            <option th:each="t : ${titles}" th:value="${t.titleId}" th:text="${t.title}"></option>
+        </select>
+        <!-- hidden field for id if disabled -->
+        <input type="hidden" th:if="${titleAuthor.id != null && titleAuthor.id.titleId != null}" th:field="*{id.titleId}" />
+    </div>
+    <div>
+        <label for="auId">Author:</label>
+        <select id="auId" th:field="*{id.auId}" th:disabled="${titleAuthor.id != null && titleAuthor.id.auId != null}">
+            <option th:each="a : ${authors}" th:value="${a.auId}" th:text="${a.firstName + ' ' + a.lastName}"></option>
+        </select>
+        <input type="hidden" th:if="${titleAuthor.id != null && titleAuthor.id.auId != null}" th:field="*{id.auId}" />
+    </div>
+    <div>
+        <label for="auOrd">Order:</label>
+        <input type="number" id="auOrd" th:field="*{auOrd}" />
+    </div>
+    <div>
+        <label for="royaltyPer">Royalty %:</label>
+        <input type="number" id="royaltyPer" th:field="*{royaltyPer}" />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a th:href="@{/titleauthors}">Cancel</a>
+    </div>
+</form>
+</body>
+</html>

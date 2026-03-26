@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${author != null ? 'Edit Author' : 'Add New Author'}">Author Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${author != null ? 'Edit Author' : 'Add New Author'}">Author Form</h1>
+<form th:action="@{${author != null} ? '/authors/' + ${author.auId} : '/authors'}" th:object="${author}" method="post">
+    <div>
+        <label for="auId">ID:</label>
+        <input type="text" id="auId" th:field="*{auId}" th:readonly="${author != null}" required />
+    </div>
+    <div>
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" th:field="*{lastName}" required />
+    </div>
+    <div>
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" th:field="*{firstName}" required />
+    </div>
+    <div>
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" th:field="*{phone}" />
+    </div>
+    <div>
+        <label for="address">Address:</label>
+        <input type="text" id="address" th:field="*{address}" />
+    </div>
+    <div>
+        <label for="city">City:</label>
+        <input type="text" id="city" th:field="*{city}" />
+    </div>
+    <div>
+        <label for="state">State:</label>
+        <input type="text" id="state" th:field="*{state}" maxlength="2" />
+    </div>
+    <div>
+        <label for="zip">ZIP:</label>
+        <input type="text" id="zip" th:field="*{zip}" maxlength="5" />
+    </div>
+    <div>
+        <label for="contract">Contract:</label>
+        <input type="number" id="contract" th:field="*{contract}" required />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a th:href="@{/authors}">Cancel</a>
+    </div>
+</form>
+</body>
+</html>

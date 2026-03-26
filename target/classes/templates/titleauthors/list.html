@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Title-Authors List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Title-Authors</h1>
+<a th:href="@{/titleauthors/new}">Add New Title-Author</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Title ID</th>
+        <th>Author ID</th>
+        <th>Order</th>
+        <th>Royalty %</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ta : ${titleAuthors}">
+        <td th:text="${ta.id.titleId}"></td>
+        <td th:text="${ta.id.auId}"></td>
+        <td th:text="${ta.auOrd}"></td>
+        <td th:text="${ta.royaltyPer}"></td>
+        <td>
+            <a th:href="@{'/titleauthors/' + ${ta.id.titleId} + '/' + ${ta.id.auId}}">View</a> |
+            <a th:href="@{'/titleauthors/' + ${ta.id.titleId} + '/' + ${ta.id.auId} + '/edit'}">Edit</a> |
+            <a th:href="@{'/titleauthors/' + ${ta.id.titleId} + '/' + ${ta.id.auId} + '/delete'}" onclick="return confirm('Delete this mapping?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

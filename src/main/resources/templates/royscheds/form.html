@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${roysched != null ? 'Edit Royalty Schedule' : 'Add New Royalty Schedule'}">Royalty Schedule Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${roysched != null ? 'Edit Royalty Schedule' : 'Add New Royalty Schedule'}">Royalty Schedule Form</h1>
+<form th:action="@{${roysched != null} ? '/royscheds/' + ${roysched.id} : '/royscheds'}" th:object="${roysched}" method="post">
+    <div>
+        <label for="titleId">Title:</label>
+        <select id="titleId" th:field="*{titleId}">
+            <option th:each="t : ${titles}" th:value="${t.titleId}" th:text="${t.title}"></option>
+        </select>
+    </div>
+    <div>
+        <label for="loRange">Low Range:</label>
+        <input type="number" id="loRange" th:field="*{loRange}" />
+    </div>
+    <div>
+        <label for="hiRange">High Range:</label>
+        <input type="number" id="hiRange" th:field="*{hiRange}" />
+    </div>
+    <div>
+        <label for="royalty">Royalty (%):</label>
+        <input type="number" id="royalty" th:field="*{royalty}" />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a th:href="@{/royscheds}">Cancel</a>
+    </div>
+</form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Employee Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>Employee Details</h1>
+<div>
+    <p><strong>Employee ID:</strong> <span th:text="${employee.empId}"></span></p>
+    <p><strong>First Name:</strong> <span th:text="${employee.firstName}"></span></p>
+    <p><strong>Middle Initial:</strong> <span th:text="${employee.middleInitial}"></span></p>
+    <p><strong>Last Name:</strong> <span th:text="${employee.lastName}"></span></p>
+    <p><strong>Job:</strong> <span th:text="${employee.job != null ? employee.job.description : ''}"></span></p>
+    <p><strong>Job Level:</strong> <span th:text="${employee.jobLevel}"></span></p>
+    <p><strong>Publisher:</strong> <span th:text="${employee.publisher != null ? employee.publisher.name : ''}"></span></p>
+    <p><strong>Hire Date:</strong> <span th:text="${employee.hireDate}"></span></p>
+</div>
+<a th:href="@{/employees}">Back to list</a>
+</body>
+</html>
